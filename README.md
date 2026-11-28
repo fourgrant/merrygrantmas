@@ -1,19 +1,18 @@
 # Merry Grantmas
 
-A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It highlights the latest song “Ting-a-ling,” links out to streaming playlists, and preserves a songbook of past originals.
+A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It's designed as a two-ink risograph record sleeve: the front cover and record up top, the full songbook on the back cover.
 
 ## Features
-- **Featured track player:** Custom play/pause button controlling the bundled `ting-a-ling.mp3` audio with accessible labels.
-- **Past years songbook:** Scrollable list of prior Grant family holiday tracks with track lengths and outbound links.
-- **Playlist buttons:** Quick links to Bandcamp, Apple Music, TIDAL, and Spotify playlists.
-- **Festive presentation:** Decorative lights, snow, ribbons, and a Grant family photo (`assets/img/grantmas.jpg`).
+- **Record sleeve front cover:** Riso-style sleeve printed in two inks (fluorescent pink and green). The record sliding out links to the full archive on Bandcamp.
+- **Liner notes and listen stickers:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL.
+- **Songbook back cover:** All songs as a tracklist (Side A / Side B), newest first, each linking to its track.
 
 ## Project structure
 ```
 index.html         # Static page with styles, layout, and minimal JS for the player
 assets/
-├─ audio/          # Audio assets (e.g., ting-a-ling.mp3)
-└─ img/            # Images (e.g., grantmas.jpg)
+├─ audio/          # Audio assets (ting-a-ling.mp3, not used on the page right now)
+└─ img/            # Images (og-riso.png social preview; grantmas.jpg is last year's photo, unused)
 ```
 
 ## Running locally

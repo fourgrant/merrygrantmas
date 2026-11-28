@@ -22,10 +22,10 @@ Merry Grantmas is a festive single-page static website that showcases the Grant 
 ```
 
 ## Key Features
-1. **Featured Track Player**: Custom play/pause button for the current year's song
-2. **Past Years Songbook**: Scrollable list of previous Grant family holiday tracks
-3. **Playlist Links**: Quick access to Bandcamp, Apple Music, TIDAL, and Spotify
-4. **Festive Design**: Decorative lights, snow effects, ribbons, and family photo
+1. **Record Sleeve Design (2026)**: Two-ink riso look (pink #ff48b0, green #00a95c, overprint #00303f on newsprint). Fonts: Bricolage Grotesque, Alfa Slab One, Courier Prime
+2. **No single featured song**: The record links to the full Bandcamp archive
+3. **Songbook Back Cover**: All tracks as Side A / Side B, newest first
+4. **Playlist Stickers**: Bandcamp, Apple Music, Spotify, and TIDAL
 5. **Analytics**: Google Analytics tracking for outbound playlist/song clicks
 
 ## Development Guidelines
@@ -52,11 +52,11 @@ Since this is a static site, you can:
 
 ### Making Changes
 Common tasks:
-1. **Update featured song**: Modify the audio player section and update `src` attribute
-2. **Add past songs**: Add new entries to the songbook list
+1. **Add a song**: Add a new `<li>` at the top of Side A and renumber; move the last Side A song to the top of Side B so the sides stay even. Update the "24" counts on the sleeve, record label, catalog number (GF-24), title, and social image
+2. **Feature a song again**: The old audio player markup is in git history (before the 2026 redesign)
 3. **Update playlists**: Modify the playlist buttons' `href` attributes
 4. **Change styling**: Edit CSS in the `<style>` section
-5. **Update photo**: Replace `assets/img/grantmas.jpg`
+5. **Social image**: `assets/img/og-riso.png` (1200x630)
 
 ### Deployment
 - Hosted on GitHub Pages
@@ -79,7 +79,6 @@ Common tasks:
 
 ## Testing Checklist
 Before committing changes:
-- [ ] Audio player plays/pauses correctly
 - [ ] All outbound links work
 - [ ] Festive decorations render properly
 - [ ] Site is responsive on mobile
