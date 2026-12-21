@@ -1,6 +1,6 @@
 # Merry Grantmas
 
-A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It looks like an old flyer run off at a copy shop: black toner on copy paper with red and green accents, the cover art up top, a short note, the song lineup, and tear-off tabs for the listen links.
+A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It looks like a hand-made show flyer run off at a copy shop: marker lettering, typed text, pasted paper strips and toner speckle on cream paper, with red and green accents. The cover art is up top, then a short note, the song lineup, and tear-off tabs for the listen links.
 
 ## Features
 - **Cover art:** `assets/img/cover.png` at the top of the page.
@@ -12,6 +12,7 @@ A festive single-page site that collects the Grant family's holiday songs and pl
 index.html         # Static page with inline styles and the analytics script
 assets/
 ├─ audio/          # Audio assets (ting-a-ling.mp3, not used on the page right now)
+├─ fonts/          # Self-hosted fonts (Permanent Marker, Special Elite; Apache 2.0)
 └─ img/            # Images (cover.png; og-cover.png social preview; grantmas.jpg unused)
 delete/            # Retired files kept for review instead of being deleted
 ```

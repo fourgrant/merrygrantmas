@@ -25,66 +25,90 @@
   <meta name="twitter:image" content="https://merrygrantmas.com/assets/img/og-cover.png" />
 
   <style>
-  /* A flyer run off on a copy-shop photocopier: black toner on copy paper, with red and green
-     as accent inks. Pico CSS (classless) underneath handles the basics; everything here overrides it. */
+  /* A hand-made show flyer run off on a copy-shop photocopier: marker lettering, typed text and
+     paper strips pasted on a little crooked, toner speckle, cream copy paper. Red and green are
+     colored-paper strips and hand-colored stars. Pico CSS (classless) sits underneath for basics. */
+  @font-face{font-family:"Marker"; src:url("assets/fonts/permanent-marker.woff2") format("woff2"); font-display:swap;}
+  @font-face{font-family:"Typer"; src:url("assets/fonts/special-elite.woff2") format("woff2"); font-display:swap;}
   :root{
-    --ink:#161616; --red:#c8102e; --green:#0b7a3e; --paper:#f5f3ec;
-    --heavy:Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
-    --bold:"Helvetica Neue", Arial, Helvetica, sans-serif;
-    --pico-font-family:"Courier New", Courier, monospace;
-    --pico-color:var(--ink);
-    --pad:clamp(18px, 5vw, 48px);
+    --ink:#151412; --paper:#efe7d2; --white:#f8f5ec; --red:#e4553f; --green:#58ad6e;
+    --marker:"Marker", "Comic Sans MS", "Marker Felt", cursive;
+    --typer:"Typer", "Courier New", Courier, monospace;
+    --pico-font-family:var(--typer); --pico-color:var(--ink);
+    --pad:clamp(16px, 5vw, 44px);
   }
-  html, body{background:#cfccc4;}
-  /* the sheet of paper */
+  html, body{background:#b7b2a6;}
+  /* the sheet */
   body>main{
-    width:auto; max-width:760px; margin:14px auto 40px; padding:16px var(--pad) 0; color:var(--ink);
-    background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); border:1px solid #b9b5ab;
-    box-shadow:0 1px 2px rgba(0,0,0,.12), 0 8px 18px rgba(0,0,0,.10);
+    width:auto; max-width:760px; margin:14px auto 40px; padding:14px var(--pad) 0; color:var(--ink); overflow:hidden;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11 -7.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.4'/%3E%3C/svg%3E"), var(--paper); border:1px solid #8f8a7d;
+    box-shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.15);
   }
-  @media (max-width:600px){ body>main{margin:12px 8px 28px;} }
-  /* The cover file is square with white bands above and below the art: crop those bands, cap the
-     height so the copy shows above the fold, and multiply so the white prints as paper. */
-  .cover{display:block; width:min(100%, calc(38vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 12px; mix-blend-mode:multiply;}
-  h1{font-family:var(--heavy); font-weight:900; text-transform:uppercase; color:var(--red); text-align:center;
-     font-size:clamp(2.4rem, 8vw, 3.9rem); line-height:.9; letter-spacing:.01em; margin:0 0 6px;}
-  .tagline{font-family:var(--bold); font-weight:800; text-transform:uppercase; color:var(--green); text-align:center;
-     letter-spacing:.12em; font-size:clamp(.8rem, 2.2vw, 1rem); margin:0 0 18px; text-wrap:balance;}
-  p{font-size:1.02rem; line-height:1.55;}
-  .sig{font-weight:bold;}
-  /* section labels: white type knocked out of a black box */
-  h2{display:inline-block; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.1em;
-     font-size:1rem; background:var(--ink); color:var(--paper); padding:3px 10px; margin:28px 0 12px;}
-  /* song lineup, like the bill on a show flyer; stars alternate red and green */
-  .lineup{list-style:none; padding:0; margin:0 0 20px; font-family:var(--bold); font-weight:700;
-     font-size:clamp(1.25rem, 3.4vw, 1.7rem); line-height:1.4;}
+  @media (max-width:600px){ body>main{margin:10px 8px 28px;} }
+  /* cover art: the file is square with white bands; crop to the art, cap the height, and multiply
+     so its white takes the paper color (the image file is not changed) */
+  .cover{display:block; width:min(100%, calc(36vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 4px; mix-blend-mode:multiply;}
+  .rough{filter:url(#rough);} .toner{filter:url(#toner);}
+  h1{font-family:var(--marker); font-weight:400; color:var(--ink); text-align:center; text-transform:uppercase;
+     font-size:clamp(2.9rem, 10vw, 4.7rem); line-height:.95; letter-spacing:.01em; margin:0 0 10px;}
+  h1 .w{white-space:nowrap; display:inline-block;} h1 .c{display:inline-block;}
+  /* pasted paper strips */
+  .strips{text-align:center; margin:0 0 20px;}
+  .strip{display:inline-block; font-family:var(--marker); font-weight:400; text-transform:uppercase; color:var(--ink); line-height:1.15;
+     background:var(--white); border:2px solid var(--ink); padding:5px 14px 3px; box-shadow:2px 3px 0 rgba(0,0,0,.4);
+     font-size:clamp(1rem, 3.3vw, 1.45rem);}
+  .strip.g{background:var(--green); transform:rotate(-2.2deg);}
+  .strip.w{transform:rotate(1.6deg); margin:6px 0 0 -6px;}
+  .strip.r{background:var(--red);}
+  /* typed note, cut out and pasted down */
+  .note{background:var(--white); border:1px solid rgba(0,0,0,.6); box-shadow:2px 2px 0 rgba(0,0,0,.3); padding:16px 18px 6px; transform:rotate(.5deg); margin:0 0 30px;}
+  .note p{font-family:var(--typer); font-size:1.02rem; line-height:1.5; color:var(--ink); margin:0 0 10px;}
+  h2{margin:0 0 14px; font-size:inherit; line-height:1;}
+  h2 .strip{transform:rotate(-1.4deg); font-size:clamp(1.2rem, 3.6vw, 1.6rem);}
+  /* the bill */
+  .lineup{list-style:none; padding:0; margin:0 0 22px; font-family:var(--marker); font-size:clamp(1.15rem, 3.1vw, 1.5rem); line-height:1.5; text-transform:uppercase;}
   .lineup li{display:inline; list-style:none; padding:0; margin:0;}
-  .lineup li:not(:last-child)::after{content:"\2605" / ""; color:var(--red); font-size:.6em; vertical-align:.25em; margin:0 .4em;}
+  .lineup li:not(:last-child)::after{content:"\2605" / ""; color:var(--red); font-size:.8em; margin:0 .35em;}
   .lineup li:nth-child(even):not(:last-child)::after{color:var(--green);}
   .lineup a{color:var(--ink); text-decoration:none;}
-  .lineup a:hover, .lineup a:focus-visible{color:var(--red); text-decoration:underline; text-underline-offset:3px;}
-  #pick{width:auto; padding:8px 18px; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em; font-size:.95rem;
-     background:var(--green); color:#fff; border:2px solid var(--ink); border-radius:0;}
-  #pick:hover{background:var(--ink);}
-  footer{margin:28px 0 0; text-align:center; font-size:.95rem;}
-  /* tear-off tabs along the bottom edge */
-  .takeone{margin:28px 0 0; text-align:center; font-size:.85rem; text-transform:uppercase; letter-spacing:.12em;}
-  .tabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:8px calc(-1 * var(--pad)) 0; border-top:2px dashed var(--ink);}
-  .tab{display:flex; justify-content:center; padding:14px 0; min-height:150px; text-decoration:none; color:var(--ink);}
-  .tab + .tab{border-left:1px dashed var(--ink);}
-  .tab span{writing-mode:vertical-rl; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em; font-size:.95rem; white-space:nowrap;}
-  .tab small{font-family:var(--pico-font-family); font-weight:400; text-transform:none; letter-spacing:0; font-size:.8rem;}
-  .tab:nth-child(odd) span{color:var(--red);} .tab:nth-child(even) span{color:var(--green);}
-  .tab:hover{background:rgba(0,0,0,.05);}
-  /* top banner */
-  .banner{background:var(--green); color:#fff; text-align:center; padding:10px 16px; font-size:1rem; line-height:1.4;}
-  .banner a{color:#fff; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+  .lineup a:hover, .lineup a:focus-visible{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:4px;}
+  /* hand-drawn box, like the date box on a show flyer */
+  #pick{width:auto; font-family:var(--marker); font-weight:400; text-transform:uppercase; font-size:1.25rem; line-height:1.1; color:var(--ink);
+     background:transparent; border:3px solid var(--ink); border-radius:0; padding:9px 18px 6px; transform:rotate(-1.2deg); box-shadow:none;}
+  #pick:hover, #pick:focus-visible{background:var(--ink); color:var(--paper);}
+  footer{margin:30px 0 0; text-align:center; font-family:var(--marker); font-size:1.3rem; text-transform:uppercase;}
+  /* tear-off tabs */
+  .takeone{margin:26px 0 0; text-align:center; font-family:var(--typer); font-size:.9rem; text-transform:uppercase; letter-spacing:.1em;}
+  .tabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:6px calc(-1 * var(--pad)) 0; border-top:2px dashed var(--ink);}
+  .tab{display:flex; justify-content:center; padding:14px 0; min-height:170px; text-decoration:none; color:var(--ink);}
+  .tab + .tab{border-left:2px solid var(--ink);}
+  .tab span{writing-mode:vertical-rl; font-family:var(--marker); text-transform:uppercase; font-size:1.15rem; white-space:nowrap;}
+  .tab small{font-family:var(--typer); text-transform:none; font-size:.8rem;}
+  .tab:hover, .tab:focus-visible{background:var(--ink); color:var(--paper);}
+  /* top banner: a solid bar of toner */
+  .banner{background:var(--ink); color:var(--white); text-align:center; padding:10px 16px 8px; font-family:var(--typer); font-size:1rem; line-height:1.4;}
+  .banner a{color:var(--white); text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
   .banner a:hover{color:#fff; text-decoration-thickness:2px;}
-  .banner strong{font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em;}
+  .banner strong{font-family:var(--marker); font-weight:400; text-transform:uppercase; font-size:1.1em;}
   </style>
 </head>
 
 <body>
+<!-- Filters that roughen edges and knock specks out of solid black, the way a worn photocopier does. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-3%" y="-10%" width="106%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+  </filter>
+  <filter id="toner" x="-3%" y="-10%" width="106%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="2" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -10.6" result="holes"/>
+    <feComposite in="d" in2="holes" operator="out"/>
+  </filter>
+</svg>
+
 <div class="banner">
   <strong>Listen</strong> to all 24 songs on
   <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp</a>,
@@ -97,15 +121,20 @@
   <img class="cover" src="assets/img/cover.png" width="1400" height="1400" fetchpriority="high"
        alt="Collage art: two matching scenes of a black tree silhouette with cut-out birds rising from it, and two figures made of brightly patterned paper reaching up toward them." />
 
-  <h1>Merry Grantmas</h1>
-  <p class="tagline">24 original Christmas songs from the Grant family</p>
+  <h1 class="toner" id="title" aria-label="Merry Grantmas">Merry Grantmas</h1>
+  <p class="strips">
+    <span class="strip g rough">24 original Christmas songs</span><br>
+    <span class="strip w rough">from the Grant family</span>
+  </p>
 
-  <p>For more than twenty years, we’ve been sharing original Christmas songs with family and friends, little snapshots of where we are each year.</p>
-  <p>These songs are for the people we love, inspired by candy sleds, Christmas dragons, and the occasional mellow double-guitar solo from Kris Kringle himself.</p>
-  <p class="sig">Love, Rae, Robby, Five, Sadie, Emma and Leo</p>
+  <div class="note">
+    <p>For more than twenty years, we’ve been sharing original Christmas songs with family and friends, little snapshots of where we are each year.</p>
+    <p>These songs are for the people we love, inspired by candy sleds, Christmas dragons, and the occasional mellow double-guitar solo from Kris Kringle himself.</p>
+    <p>Love, Rae, Robby, Five, Sadie and Emma</p>
+  </div>
 
-  <h2>The songs</h2>
-  <ul class="lineup">
+  <h2><span class="strip r rough">The songs</span></h2>
+  <ul class="lineup rough">
     <li><a href="https://robbygrant.com/track/ting-a-ling" target="_blank" rel="noopener">Ting-a-ling</a></li>
     <li><a href="https://robbygrant.com/track/you-gotta-get-awake-this-christmas-break" target="_blank" rel="noopener">You Gotta Get Awake This Christmas Break</a></li>
     <li><a href="https://robbygrant.com/track/cold-christmas-nights" target="_blank" rel="noopener">Cold Christmas Nights</a></li>
@@ -131,9 +160,9 @@
     <li><a href="https://robbygrant.com/track/christmas-spirits" target="_blank" rel="noopener">Christmas Spirits</a></li>
     <li><a href="https://robbygrant.com/track/snowy-doorstep" target="_blank" rel="noopener">Snowy Doorstep</a></li>
   </ul>
-  <button type="button" id="pick">Pick one for me</button>
+  <button type="button" id="pick" class="rough">Pick one for me</button>
 
-  <footer>Happy holidays.</footer>
+  <footer class="rough">Happy holidays</footer>
 
   <p class="takeone">Take one</p>
   <nav class="tabs" aria-label="Listen to all 24 songs">
@@ -146,6 +175,14 @@
 </main>
 
   <script>
+    // Hand lettering is never even: nudge and tilt each letter of the title a little (same every load).
+    (function(){
+      const h = document.getElementById('title'); let seed = 24;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - .5; };
+      h.innerHTML = h.textContent.trim().split(' ').map(word => '<span class="w">' + [...word].map(ch =>
+        '<span class="c" style="transform:translateY(' + (rnd()*7).toFixed(1) + 'px) rotate(' + (rnd()*9).toFixed(1) + 'deg) scale(' + (1 + rnd()*.14).toFixed(2) + ')">' + ch + '</span>').join('') + '</span>').join(' ');
+    })();
+
     // "Pick one for me": open a random song from the list.
     document.getElementById('pick').addEventListener('click', () => {
       const links = document.querySelectorAll('.lineup a');
