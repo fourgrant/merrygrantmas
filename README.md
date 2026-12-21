@@ -1,10 +1,10 @@
 # Merry Grantmas
 
-A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It looks like a hand-made show flyer run off at a copy shop: marker lettering, typed text, pasted paper strips and toner speckle on cream paper, with red and green accents. The cover art is up top, then a short note, the song lineup, and tear-off tabs for the listen links.
+A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It looks like a hand-made show flyer run off at a copy shop: marker lettering, typed text, pasted paper strips and toner speckle on cream paper, with red and green accents. The cover art is up top, then a short note, the song lineup, and four boxes linking to each listening platform.
 
 ## Features
 - **Cover art:** `assets/img/cover.png` at the top of the page.
-- **Note and listen links:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL (top banner and tear-off tabs).
+- **Note and listen links:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL (top banner and four boxes under the song list).
 - **Song list:** All songs set like a show-flyer lineup, each linking to its track, plus a "Pick one for me" button for a random song.
 
 ## Project structure

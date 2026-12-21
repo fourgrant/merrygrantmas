@@ -77,14 +77,19 @@
      background:transparent; border:3px solid var(--ink); border-radius:0; padding:9px 18px 6px; transform:rotate(-1.2deg); box-shadow:none;}
   #pick:hover, #pick:focus-visible{background:var(--ink); color:var(--paper);}
   footer{margin:30px 0 0; text-align:center; font-family:var(--marker); font-size:1.3rem; text-transform:uppercase;}
-  /* tear-off tabs */
-  .takeone{margin:26px 0 0; text-align:center; font-family:var(--typer); font-size:.9rem; text-transform:uppercase; letter-spacing:.1em;}
-  .tabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:6px calc(-1 * var(--pad)) 0; border-top:2px dashed var(--ink);}
-  .tab{display:flex; justify-content:center; padding:14px 0; min-height:170px; text-decoration:none; color:var(--ink);}
-  .tab + .tab{border-left:2px solid var(--ink);}
-  .tab span{writing-mode:vertical-rl; font-family:var(--marker); text-transform:uppercase; font-size:1.15rem; white-space:nowrap;}
-  .tab small{font-family:var(--typer); text-transform:none; font-size:.8rem;}
-  .tab:hover, .tab:focus-visible{background:var(--ink); color:var(--paper);}
+  /* listen links: four boxes of colored paper, one per platform */
+  .listen-h{margin:34px 0 14px;}
+  .listen-h .strip{transform:rotate(1.2deg);}
+  .links{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin:0 0 6px;}
+  @media (max-width:600px){ .links{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  .links a{display:block; text-align:center; text-decoration:none; color:var(--ink); border:3px solid var(--ink); box-shadow:3px 4px 0 rgba(0,0,0,.45);
+     padding:14px 6px 10px; font-family:var(--marker); text-transform:uppercase; font-size:clamp(1.1rem, 2.6vw, 1.3rem); line-height:1.1;}
+  .links a small{display:block; margin-top:6px; font-family:var(--typer); text-transform:none; font-size:.85rem; text-decoration:underline; text-underline-offset:2px;}
+  .links a:nth-child(odd){background:var(--red);} .links a:nth-child(even){background:var(--green);}
+  .links a:nth-child(1){transform:rotate(-1.5deg);} .links a:nth-child(2){transform:rotate(1deg);}
+  .links a:nth-child(3){transform:rotate(-.6deg);} .links a:nth-child(4){transform:rotate(1.6deg);}
+  .links a:hover, .links a:focus-visible{background:var(--ink); color:var(--paper);}
+  footer{padding-bottom:26px;}
   /* top banner: a solid bar of toner */
   .banner{background:var(--ink); color:var(--white); text-align:center; padding:10px 16px 8px; font-family:var(--typer); font-size:1rem; line-height:1.4;}
   .banner a{color:var(--white); text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
@@ -162,15 +167,15 @@
   </ul>
   <button type="button" id="pick" class="rough">Pick one for me</button>
 
-  <footer class="rough">Happy holidays</footer>
-
-  <p class="takeone">Take one</p>
-  <nav class="tabs" aria-label="Listen to all 24 songs">
-    <a class="tab" href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener"><span>Bandcamp <small>all 24 songs</small></span></a>
-    <a class="tab" href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener"><span>Apple Music <small>playlist</small></span></a>
-    <a class="tab" href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener"><span>Spotify <small>playlist</small></span></a>
-    <a class="tab" href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener"><span>TIDAL <small>playlist</small></span></a>
+  <h2 class="listen-h"><span class="strip g rough">Listen to all 24</span></h2>
+  <nav class="links rough" aria-label="Listen to all 24 songs">
+    <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp <small>listen here &rarr;</small></a>
+    <a href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener">Apple Music <small>listen here &rarr;</small></a>
+    <a href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener">Spotify <small>listen here &rarr;</small></a>
+    <a href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener">TIDAL <small>listen here &rarr;</small></a>
   </nav>
+
+  <footer class="rough">Happy holidays</footer>
 
 </main>
 
