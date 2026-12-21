@@ -37,11 +37,23 @@
   ol{columns:2; column-gap:40px; padding-left:1.8em;}
   ol li{break-inside:avoid; margin-bottom:4px;}
   @media (max-width:600px){ ol{columns:1;} }
+  /* Listen banner: a slim red bar across the top so the links aren't missed. */
+  .banner{background:var(--pico-primary-background); color:#fff; text-align:center; padding:10px 16px; font-size:1rem; line-height:1.4;}
+  .banner a{color:#fff; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
+  .banner a:hover{color:#fff; text-decoration-thickness:2px;}
+  .banner strong{font-weight:bold;}
   footer{margin-top:32px; font-size:.9rem; color:var(--pico-muted-color);}
   </style>
 </head>
 
 <body>
+<div class="banner">
+  <strong>Listen</strong> to all 24 songs on
+  <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp</a>,
+  <a href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener">Apple Music</a>,
+  <a href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener">Spotify</a>
+  or <a href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener">TIDAL</a>
+</div>
 <main>
 
   <img class="cover" src="assets/img/cover.png" width="1400" height="1400" fetchpriority="high"
