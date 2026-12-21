@@ -16,6 +16,7 @@ Merry Grantmas is a festive single-page static website that showcases the Grant 
 ├── CNAME              # Custom domain configuration
 ├── assets/
 │   ├── audio/         # Audio files (e.g., ting-a-ling.mp3)
+│   ├── fonts/         # Self-hosted fonts (Apache 2.0) and their license
 │   └── img/           # Images (cover.png, og-cover.png; grantmas.jpg unused)
 ├── delete/            # Retired files kept for review instead of being deleted
 ├── README.md          # Public-facing documentation
@@ -23,10 +24,10 @@ Merry Grantmas is a festive single-page static website that showcases the Grant 
 ```
 
 ## Key Features
-1. **Plain design (2026)**: White page, black text, one system serif (Georgia), no web fonts. The cover art (`assets/img/cover.png`, 1400x1400) sits at the top; its white background blends into the page. Keep it simple: no decorative CSS shapes, mock-ups or gimmicks
+1. **Copy-shop flyer design (2026)**: The page is a hand-made show flyer run off on a photocopier, modeled on real 1980s punk flyers. Cream copy paper with toner speckle on a gray tabletop. Hand-lettered marker type (Permanent Marker) and typewriter text (Special Elite), both self-hosted in `assets/fonts/`. Paper strips pasted on slightly crooked with black outlines; the typed note is a pasted-down block. Two inline SVG filters (`#rough`, `#toner`) roughen edges and knock specks out of black. A small script tilts each letter of the title. Red (#e4553f) and green (#58ad6e) appear only as colored-paper strips and hand-colored stars. Pico CSS 2.1.1 (classless, light theme forced) is loaded from jsDelivr with an integrity hash underneath. The cover art (`assets/img/cover.png`) is cropped to the art with CSS and uses `mix-blend-mode:multiply`; never edit the image file. Avoid AI-design tropes (gradients, glow, sparkles, animated effects) and clean computer-looking type
 2. **No single featured song**: Listen links go to the full Bandcamp album and the playlists
-3. **Song list**: All tracks as one numbered list, newest first (two columns on wide screens)
-4. **Listen links**: Bandcamp, Apple Music, Spotify, and TIDAL, as plain text links
+3. **Song list**: All tracks set like the bill on a show flyer (marker caps run together, separated by alternating red and green stars), plus a hand-drawn-box "Pick one for me" button that opens a random song
+4. **Listen links**: Bandcamp, Apple Music, Spotify, and TIDAL, in the black banner at the top and as four red and green "listen here" boxes under the song list
 5. **Analytics**: Google Analytics tracking for outbound playlist/song clicks
 
 ## Development Guidelines
@@ -53,7 +54,7 @@ Since this is a static site, you can:
 
 ### Making Changes
 Common tasks:
-1. **Add a song**: Add a new `<li>` at the top of the song list. Update the "24" in the page title and the Listen line
+1. **Add a song**: Add a new `<li>` to the song list. Update the "24" in the page title and the Listen line
 2. **Feature a song again**: The old audio player markup is in git history (before the 2026 redesign)
 3. **Update playlists**: Modify the playlist buttons' `href` attributes
 4. **Change styling**: Edit CSS in the `<style>` section
