@@ -31,12 +31,16 @@
   /* The cover file is square with white bands above and below the art; crop those bands
      and cap the height so the title and note show above the fold. */
   .cover{display:block; width:min(100%, calc(52vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 24px;}
-  h1{margin-bottom:12px;}
+  h1{margin-bottom:12px; color:var(--pico-primary-background); font-size:clamp(2.3rem, 6vw, 3.2rem); line-height:1.05; letter-spacing:-.01em;}
   h2{margin-top:32px; margin-bottom:8px;}
   .listen a{white-space:nowrap;}
-  ol{columns:2; column-gap:40px; padding-left:1.8em;}
-  ol li{break-inside:avoid; margin-bottom:4px;}
-  @media (max-width:600px){ ol{columns:1;} }
+  /* Song list set like the lineup on a show flyer: titles run together in big type, split by small red stars. */
+  .lineup{list-style:none; padding:0; margin:0 0 20px; font-size:clamp(1.3rem, 3.4vw, 1.75rem); line-height:1.45;}
+  .lineup li{display:inline; list-style:none; padding:0; margin:0;}
+  .lineup li:not(:last-child)::after{content:"\2605" / ""; color:var(--pico-primary-background); font-size:.55em; vertical-align:.3em; margin:0 .45em;}
+  .lineup a{color:#1f2328; text-decoration:none;}
+  .lineup a:hover, .lineup a:focus-visible{color:var(--pico-primary-background); text-decoration:underline; text-underline-offset:3px;}
+  #pick{width:auto; padding:8px 18px; font-size:1rem;}
   /* Listen banner: a slim red bar across the top so the links aren't missed. */
   .banner{background:var(--pico-primary-background); color:#fff; text-align:center; padding:10px 16px; font-size:1rem; line-height:1.4;}
   .banner a{color:#fff; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
@@ -74,7 +78,7 @@
   </p>
 
   <h2>The songs</h2>
-  <ol>
+  <ul class="lineup">
     <li><a href="https://robbygrant.com/track/ting-a-ling" target="_blank" rel="noopener">Ting-a-ling</a></li>
     <li><a href="https://robbygrant.com/track/you-gotta-get-awake-this-christmas-break" target="_blank" rel="noopener">You Gotta Get Awake This Christmas Break</a></li>
     <li><a href="https://robbygrant.com/track/cold-christmas-nights" target="_blank" rel="noopener">Cold Christmas Nights</a></li>
@@ -99,13 +103,22 @@
     <li><a href="https://robbygrant.com/track/christmas-cry" target="_blank" rel="noopener">Christmas Cry</a></li>
     <li><a href="https://robbygrant.com/track/christmas-spirits" target="_blank" rel="noopener">Christmas Spirits</a></li>
     <li><a href="https://robbygrant.com/track/snowy-doorstep" target="_blank" rel="noopener">Snowy Doorstep</a></li>
-  </ol>
+  </ul>
+  <button type="button" id="pick">Pick one for me</button>
 
   <footer>Happy holidays.</footer>
 
 </main>
 
   <script>
+    // "Pick one for me": open a random song from the list.
+    document.getElementById('pick').addEventListener('click', () => {
+      const links = document.querySelectorAll('.lineup a');
+      const url = links[Math.floor(Math.random() * links.length)].href;
+      if (typeof gtag === 'function') gtag('event', 'click', {event_category:'outbound', event_label:url, transport_type:'beacon'});
+      window.open(url, '_blank', 'noopener');
+    });
+
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     window.addEventListener('load', () => {
