@@ -9,235 +9,91 @@
   <meta name="description" content="Grant Family holiday songs and playlists: twenty-some years of original Christmas songs, all in one place." />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 
   <!-- Social sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Merry Grantmas" />
   <meta property="og:description" content="Twenty-some years of original Christmas songs from the Grant family, all in one place." />
   <meta property="og:url" content="https://merrygrantmas.com" />
-  <meta property="og:image" content="https://merrygrantmas.com/assets/img/og-riso.png" />
+  <meta property="og:image" content="https://merrygrantmas.com/assets/img/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Merry Grantmas" />
   <meta name="twitter:description" content="Twenty-some years of original Christmas songs from the Grant family, all in one place." />
-  <meta name="twitter:image" content="https://merrygrantmas.com/assets/img/og-riso.png" />
+  <meta name="twitter:image" content="https://merrygrantmas.com/assets/img/og-cover.png" />
 
   <style>
-  /* Layout: a riso-printed 45 sleeve. Front cover + record up top, liner notes and listen stickers beside it, the back cover tracklist (Side A / Side B) below. Two inks only: fluorescent pink and riso green; where they overlap they print a dark teal. */
-  :root{
-    color-scheme:light;
-    --paper:#f3efe4;       /* newsprint */
-    --paper-2:#e9e3d3;
-    --pink:#ff48b0;        /* riso fluorescent pink */
-    --green:#00a95c;       /* riso green */
-    --both:#00303f;        /* pink x green overprint, used for small text */
-    --vinyl:#151515;
-    --display:"Bricolage Grotesque", "Arial Black", Impact, sans-serif;
-    --slab:"Alfa Slab One", Rockwell, Georgia, serif;
-    --type:"Courier Prime", "Courier New", ui-monospace, monospace;
-  }
-  *{box-sizing:border-box;}
+  :root{color-scheme:light;}
   body{
-    margin:0; background:var(--paper); color:var(--both); font-family:var(--type); font-size:16px; line-height:1.5;
-    background-image:radial-gradient(rgba(0,48,63,.07) .6px, transparent .9px); background-size:4px 4px;
-    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
-    padding-block:28px 56px;
+    margin:0; background:#fff; color:#111;
+    font-family:Georgia, "Times New Roman", serif; font-size:18px; line-height:1.55;
   }
-  a{color:inherit;}
-  a:focus-visible{outline:3px solid var(--pink); outline-offset:3px;}
-  .wrap{max-width:1060px; margin:0 auto; display:flex; flex-direction:column; gap:48px;}
-  .multiply{mix-blend-mode:multiply;}
-
-  /* ---------- top: cover + notes ---------- */
-  .top{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px; align-items:center;}
-  @media (max-width:860px){ .top{grid-template-columns:1fr; gap:28px;} }
-
-  .art{position:relative; width:100%; max-width:100%; aspect-ratio:1.42/1;}
-  .sleeve{
-    position:absolute; left:0; top:0; height:100%; aspect-ratio:1; max-width:72%;
-    background:var(--paper); border:2px solid var(--both); z-index:2; overflow:hidden;
-    box-shadow:6px 7px 0 rgba(0,48,63,.16);
-  }
-  .sleeve .strip{position:absolute; left:5%; right:5%; top:4.5%; display:flex; justify-content:space-between; font-weight:700; font-size:clamp(8px,1.3vw,12px); letter-spacing:.14em; color:var(--green);}
-  .sleeve .title{position:absolute; left:5%; top:11%; font-family:var(--display); font-weight:800; font-size:clamp(40px,9.4vw,98px); line-height:.82; letter-spacing:-.03em; text-transform:uppercase;}
-  .sleeve .title span{display:block;}
-  .sleeve .title .p{color:var(--pink); mix-blend-mode:multiply;}
-  .sleeve .title .g{position:absolute; inset:0; color:var(--green); mix-blend-mode:multiply; transform:translate(3px,2px); opacity:.85;}
-  /* ornaments */
-  .orn{position:absolute; border-radius:50%; mix-blend-mode:multiply;}
-  .orn::before{content:""; position:absolute; left:50%; top:-9%; width:22%; height:12%; transform:translateX(-50%); background:inherit; border-radius:2px;}
-  .o-a{width:36%; aspect-ratio:1; left:54%; top:56%; background:var(--pink);}
-  .o-b{width:26%; aspect-ratio:1; left:32%; top:68%; background:var(--green);}
-  .o-c{width:22%; aspect-ratio:1; left:74%; top:36%; background-image:radial-gradient(circle, var(--green) 38%, transparent 42%); background-size:7px 7px; background-color:transparent;}
-  .o-c::before{background:var(--green);}
-  .star{position:absolute; width:12%; aspect-ratio:1; left:8%; top:74%; background:var(--pink); clip-path:polygon(50% 0,61% 38%,100% 38%,68% 61%,79% 100%,50% 76%,21% 100%,32% 61%,0 38%,39% 38%); mix-blend-mode:multiply;}
-  .halftone{position:absolute; left:-10%; bottom:-14%; width:70%; aspect-ratio:1; border-radius:50%; background-image:radial-gradient(circle, var(--pink) 30%, transparent 34%); background-size:8px 8px; opacity:.55; mix-blend-mode:multiply;}
-  .sleeve .foot{position:absolute; left:5%; right:5%; bottom:4%; display:flex; justify-content:space-between; align-items:flex-end; font-weight:700; font-size:clamp(8px,1.3vw,12px); letter-spacing:.1em; color:var(--both); z-index:1;}
-  .sleeve .foot b{font-family:var(--slab); font-weight:400; font-size:clamp(12px,2vw,20px); letter-spacing:0; color:var(--green);}
-
-  /* record */
-  .record{
-    position:absolute; right:0; top:4%; height:92%; aspect-ratio:1; border-radius:50%; z-index:1;
-    background:repeating-radial-gradient(circle, var(--vinyl) 0 2px, #262626 2px 3.5px);
-    box-shadow:0 8px 22px rgba(0,0,0,.28);
-    display:block; text-decoration:none; animation:spin 9s linear infinite; transition:transform .3s ease;
-  }
-  .record:hover, .record:focus-visible{animation-duration:2.4s;}
-  .record .label{
-    position:absolute; inset:31%; border-radius:50%; background:var(--pink); color:var(--both);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2px;
-    font-size:clamp(6px,1vw,10px); font-weight:700; letter-spacing:.08em;
-    background-image:radial-gradient(circle at 50% 50%, transparent 0 46%, rgba(0,169,92,.85) 46% 48%, transparent 48%);
-  }
-  .record .label b{font-family:var(--slab); font-weight:400; font-size:clamp(8px,1.5vw,15px); letter-spacing:0; color:var(--both);}
-  .record .label::after{content:""; position:absolute; width:7%; aspect-ratio:1; border-radius:50%; background:var(--paper);}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion: reduce){ .record{animation:none;} }
-
-  /* notes */
-  .notes{display:flex; flex-direction:column; gap:18px; min-width:0;}
-  .eyebrow{font-weight:700; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--green);}
-  .notes h1{margin:0; font-family:var(--display); font-weight:800; font-size:clamp(2rem,4.4vw,3rem); line-height:.95; letter-spacing:-.02em; color:var(--both); text-wrap:balance;}
-  .liner{display:flex; flex-direction:column; gap:10px; max-width:52ch;}
-  .liner p{margin:0;}
-  .sig{font-style:italic; text-align:right; color:var(--green); font-weight:700;}
-
-  .stickers{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin-top:4px;}
-  .sticker{
-    display:flex; flex-direction:column; gap:2px; padding:12px 14px; text-decoration:none;
-    border:2px solid var(--both); background:var(--paper); position:relative;
-    transition:transform .12s ease, box-shadow .12s ease; box-shadow:3px 3px 0 var(--both);
-  }
-  .sticker:hover{transform:translate(-1px,-2px); box-shadow:5px 5px 0 var(--both);}
-  .sticker .n{font-family:var(--display); font-weight:800; font-size:1.15rem; line-height:1.1;}
-  .sticker .s{font-size:.82rem;}
-  .sticker.all{grid-column:1 / -1; background:var(--pink); color:var(--both);}
-  .sticker.all .n{font-size:1.35rem;}
-  .sticker:nth-child(2){transform:rotate(-1.2deg);}
-  .sticker:nth-child(3){transform:rotate(.9deg);}
-  .sticker:nth-child(5){transform:rotate(-.6deg);}
-  .sticker:nth-child(2):hover,.sticker:nth-child(3):hover,.sticker:nth-child(5):hover{transform:translate(-1px,-2px);}
-
-  /* ---------- back cover ---------- */
-  .back{border:2px solid var(--both); background:var(--paper-2); padding:clamp(18px,4vw,40px); display:flex; flex-direction:column; gap:24px; position:relative;}
-  .back-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; border-bottom:2px dashed var(--green); padding-bottom:12px;}
-  .back-head h2{margin:0; font-family:var(--display); font-weight:800; font-size:clamp(1.6rem,3.4vw,2.3rem); line-height:1; color:var(--pink); mix-blend-mode:multiply; text-transform:uppercase; letter-spacing:-.01em;}
-  .back-head .cat{font-weight:700; letter-spacing:.12em; font-size:.82rem;}
-  .sides{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px 48px;}
-  @media (max-width:700px){ .sides{grid-template-columns:1fr;} }
-  .side h3{margin:0 0 8px; font-family:var(--slab); font-weight:400; font-size:1.15rem; color:var(--green);}
-  .side ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;}
-  .side li{display:grid; grid-template-columns:2.2em minmax(0,1fr); gap:6px; padding:5px 0; border-bottom:1px dotted rgba(0,48,63,.35); font-variant-numeric:tabular-nums;}
-  .side li .num{color:var(--green); font-weight:700;}
-  .side li a{text-decoration:none; min-width:0;}
-  .side li a:hover{background:linear-gradient(transparent 55%, rgba(255,72,176,.45) 55%);}
-  .back-foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:.85rem;}
-  .back-foot a{color:var(--both); text-decoration-color:var(--pink); text-decoration-thickness:2px; text-underline-offset:3px;}
-  .reg{position:absolute; width:18px; height:18px; border:1.5px solid var(--both); border-radius:50%;}
-  .reg::before,.reg::after{content:""; position:absolute; background:var(--both);}
-  .reg::before{left:50%; top:-5px; bottom:-5px; width:1.5px; transform:translateX(-50%);}
-  .reg::after{top:50%; left:-5px; right:-5px; height:1.5px; transform:translateY(-50%);}
-  .reg.tl{left:8px; top:8px;} .reg.br{right:8px; bottom:8px;}
-
-  footer{text-align:center; font-size:.85rem; color:var(--both); display:flex; flex-direction:column; gap:4px;}
-  footer .inks{display:inline-flex; gap:6px; justify-content:center; align-items:center;}
-  footer .dot{width:12px; height:12px; border-radius:50%; display:inline-block;}
+  main{max-width:720px; margin:0 auto; padding:16px max(20px, env(safe-area-inset-left, 0px)) 64px;}
+  img{display:block; width:100%; height:auto;}
+  h1{font-size:2.2rem; font-weight:normal; line-height:1.15; margin:8px 0 16px;}
+  h2{font-size:1.25rem; font-weight:normal; margin:40px 0 8px;}
+  p{margin:0 0 12px;}
+  a{color:inherit; text-underline-offset:2px;}
+  .listen a{white-space:nowrap;}
+  ol{margin:0; padding-left:1.8em; columns:2; column-gap:40px;}
+  ol li{break-inside:avoid; padding:2px 0;}
+  @media (max-width:600px){ ol{columns:1;} h1{font-size:1.8rem;} }
+  footer{margin-top:40px; font-size:.9rem; color:#555;}
   </style>
 </head>
 
 <body>
-<div class="wrap">
+<main>
 
-  <section class="top" aria-label="Merry Grantmas">
-    <div class="art">
-      <div class="sleeve" role="img" aria-label="Riso-printed record sleeve reading Merry Grantmas, with pink and green ornaments">
-        <div class="strip"><span>THE GRANT FAMILY</span><span>GF-24</span></div>
-        <div class="title"><span class="p"><span>Merry</span><span>Grant</span><span>mas</span></span><span class="g" aria-hidden="true"><span>Merry</span><span>Grant</span><span>mas</span></span></div>
-        <div class="halftone"></div>
-        <div class="orn o-a"></div><div class="orn o-b"></div><div class="orn o-c"></div>
-        <div class="star"></div>
-        <div class="foot"><span>24 ORIGINAL<br>CHRISTMAS SONGS</span><b>Vol. 1–24</b></div>
-      </div>
-      <a class="record" href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener" aria-label="Play the whole songbook on Bandcamp">
-        <span class="label"><span>SIDE A + B</span><b>MERRY<br>GRANTMAS</b><span>ALL 24 SONGS</span></span>
-      </a>
-    </div>
+  <img src="assets/img/cover.png" width="1400" height="1400" fetchpriority="high"
+       alt="Collage art: two matching scenes of a black tree silhouette with cut-out birds rising from it, and two figures made of brightly patterned paper reaching up toward them." />
 
-    <div class="notes">
-      <p class="eyebrow">Liner notes</p>
-      <h1>Twenty-some years of homemade Christmas songs</h1>
-      <div class="liner">
-        <p>For more than twenty years, we’ve been sharing original Christmas songs with family and friends, little snapshots of where we are each year.</p>
-        <p>These songs are for the people we love, inspired by candy sleds, Christmas dragons, and the occasional mellow double-guitar solo from Kris Kringle himself.</p>
-        <p class="sig">Love, Rae, Robby, Five, Sadie, Emma and Leo</p>
-      </div>
-      <div class="stickers">
-        <a class="sticker all" href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener"><span class="n">Play the whole songbook ↗</span><span class="s">Bandcamp has every year in one place</span></a>
-        <a class="sticker" href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener"><span class="n">Apple Music</span><span class="s">playlist ↗</span></a>
-        <a class="sticker" href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener"><span class="n">Spotify</span><span class="s">playlist ↗</span></a>
-        <a class="sticker" href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener"><span class="n">TIDAL</span><span class="s">playlist ↗</span></a>
-        <a class="sticker" href="#tracklist"><span class="n">Tracklist</span><span class="s">pick a song ↓</span></a>
-      </div>
-    </div>
-  </section>
+  <h1>Merry Grantmas</h1>
 
-  <section class="back" id="tracklist" aria-labelledby="tl-h">
-    <span class="reg tl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
-    <div class="back-head">
-      <h2 id="tl-h">The songbook</h2>
-      <span class="cat">GF-24 · 45 RPM · PRINTED IN 2 INKS</span>
-    </div>
-    <div class="sides">
-      <div class="side">
-        <h3>Side A</h3>
-        <ol>
-          <li><span class="num">A1</span><a href="https://robbygrant.com/track/ting-a-ling" target="_blank" rel="noopener">Ting-a-ling</a></li>
-          <li><span class="num">A2</span><a href="https://robbygrant.com/track/you-gotta-get-awake-this-christmas-break" target="_blank" rel="noopener">You Gotta Get Awake This Christmas Break</a></li>
-          <li><span class="num">A3</span><a href="https://robbygrant.com/track/cold-christmas-nights" target="_blank" rel="noopener">Cold Christmas Nights</a></li>
-          <li><span class="num">A4</span><a href="https://robbygrant.com/track/what-is-nog" target="_blank" rel="noopener">What Is Nog</a></li>
-          <li><span class="num">A5</span><a href="https://robbygrant.com/track/what-are-you-going-to-do-with-your-christmas-money" target="_blank" rel="noopener">What Are You Going To Do With Your Christmas Money?</a></li>
-          <li><span class="num">A6</span><a href="https://robbygrant.com/track/christmas-questions" target="_blank" rel="noopener">Christmas Questions</a></li>
-          <li><span class="num">A7</span><a href="https://robbygrant.com/track/up-til-christmas" target="_blank" rel="noopener">Up Til Christmas</a></li>
-          <li><span class="num">A8</span><a href="https://robbygrant.com/track/christmas-at-midnight" target="_blank" rel="noopener">Christmas at Midnight</a></li>
-          <li><span class="num">A9</span><a href="https://robbygrant.com/track/fly-on-christmas-dragon" target="_blank" rel="noopener">Fly On, Christmas Dragon</a></li>
-          <li><span class="num">A10</span><a href="https://robbygrant.com/track/lazy-christmas" target="_blank" rel="noopener">Lazy Christmas</a></li>
-          <li><span class="num">A11</span><a href="https://robbygrant.com/track/irene-claus" target="_blank" rel="noopener">Irene Claus</a></li>
-          <li><span class="num">A12</span><a href="https://robbygrant.com/track/do-the-christmas-cookie" target="_blank" rel="noopener">Do The Christmas Cookie</a></li>
-        </ol>
-      </div>
-      <div class="side">
-        <h3>Side B</h3>
-        <ol>
-          <li><span class="num">B1</span><a href="https://robbygrant.com/track/christmas-magic-mistletoe" target="_blank" rel="noopener">Christmas Magic Mistletoe</a></li>
-          <li><span class="num">B2</span><a href="https://robbygrant.com/track/north-pole-showdown" target="_blank" rel="noopener">North Pole Showdown</a></li>
-          <li><span class="num">B3</span><a href="https://robbygrant.com/track/christmas-limbs" target="_blank" rel="noopener">Christmas Limbs</a></li>
-          <li><span class="num">B4</span><a href="https://robbygrant.com/track/candy-powered-sled" target="_blank" rel="noopener">Candy Powered Sled</a></li>
-          <li><span class="num">B5</span><a href="https://robbygrant.com/track/santa-and-the-mellow-double-guitar-solo" target="_blank" rel="noopener">Santa and the Mellow Double Guitar Solo</a></li>
-          <li><span class="num">B6</span><a href="https://robbygrant.com/track/holiday-hideout" target="_blank" rel="noopener">Holiday Hideout</a></li>
-          <li><span class="num">B7</span><a href="https://robbygrant.com/track/only-sweets-for-christmas-dinner" target="_blank" rel="noopener">Only Sweets for Christmas Dinner</a></li>
-          <li><span class="num">B8</span><a href="https://robbygrant.com/track/christmas-bath" target="_blank" rel="noopener">Christmas Bath</a></li>
-          <li><span class="num">B9</span><a href="https://robbygrant.com/track/i-found-the-presents" target="_blank" rel="noopener">I Found the Presents</a></li>
-          <li><span class="num">B10</span><a href="https://robbygrant.com/track/christmas-cry" target="_blank" rel="noopener">Christmas Cry</a></li>
-          <li><span class="num">B11</span><a href="https://robbygrant.com/track/christmas-spirits" target="_blank" rel="noopener">Christmas Spirits</a></li>
-          <li><span class="num">B12</span><a href="https://robbygrant.com/track/snowy-doorstep" target="_blank" rel="noopener">Snowy Doorstep</a></li>
-        </ol>
-      </div>
-    </div>
-    <div class="back-foot">
-      <span>Newest first. Tap a title to hear it.</span>
-      <span>Want the full set? <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp has everything</a>.</span>
-    </div>
-  </section>
+  <p>For more than twenty years, we’ve been sharing original Christmas songs with family and friends, little snapshots of where we are each year.</p>
+  <p>These songs are for the people we love, inspired by candy sleds, Christmas dragons, and the occasional mellow double-guitar solo from Kris Kringle himself.</p>
+  <p>Love, Rae, Robby, Five, Sadie, Emma and Leo</p>
 
-  <footer>
-    <span class="inks"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--green)"></span>Printed in two inks. Happy holidays.</span>
-  </footer>
+  <h2>Listen</h2>
+  <p class="listen">
+    All 24 songs on <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp</a>,
+    or as a playlist on <a href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener">Apple Music</a>,
+    <a href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener">Spotify</a>
+    and <a href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener">TIDAL</a>.
+  </p>
 
-</div>
+  <h2>The songs, newest first</h2>
+  <ol>
+    <li><a href="https://robbygrant.com/track/ting-a-ling" target="_blank" rel="noopener">Ting-a-ling</a></li>
+    <li><a href="https://robbygrant.com/track/you-gotta-get-awake-this-christmas-break" target="_blank" rel="noopener">You Gotta Get Awake This Christmas Break</a></li>
+    <li><a href="https://robbygrant.com/track/cold-christmas-nights" target="_blank" rel="noopener">Cold Christmas Nights</a></li>
+    <li><a href="https://robbygrant.com/track/what-is-nog" target="_blank" rel="noopener">What Is Nog</a></li>
+    <li><a href="https://robbygrant.com/track/what-are-you-going-to-do-with-your-christmas-money" target="_blank" rel="noopener">What Are You Going To Do With Your Christmas Money?</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-questions" target="_blank" rel="noopener">Christmas Questions</a></li>
+    <li><a href="https://robbygrant.com/track/up-til-christmas" target="_blank" rel="noopener">Up Til Christmas</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-at-midnight" target="_blank" rel="noopener">Christmas at Midnight</a></li>
+    <li><a href="https://robbygrant.com/track/fly-on-christmas-dragon" target="_blank" rel="noopener">Fly On, Christmas Dragon</a></li>
+    <li><a href="https://robbygrant.com/track/lazy-christmas" target="_blank" rel="noopener">Lazy Christmas</a></li>
+    <li><a href="https://robbygrant.com/track/irene-claus" target="_blank" rel="noopener">Irene Claus</a></li>
+    <li><a href="https://robbygrant.com/track/do-the-christmas-cookie" target="_blank" rel="noopener">Do The Christmas Cookie</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-magic-mistletoe" target="_blank" rel="noopener">Christmas Magic Mistletoe</a></li>
+    <li><a href="https://robbygrant.com/track/north-pole-showdown" target="_blank" rel="noopener">North Pole Showdown</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-limbs" target="_blank" rel="noopener">Christmas Limbs</a></li>
+    <li><a href="https://robbygrant.com/track/candy-powered-sled" target="_blank" rel="noopener">Candy Powered Sled</a></li>
+    <li><a href="https://robbygrant.com/track/santa-and-the-mellow-double-guitar-solo" target="_blank" rel="noopener">Santa and the Mellow Double Guitar Solo</a></li>
+    <li><a href="https://robbygrant.com/track/holiday-hideout" target="_blank" rel="noopener">Holiday Hideout</a></li>
+    <li><a href="https://robbygrant.com/track/only-sweets-for-christmas-dinner" target="_blank" rel="noopener">Only Sweets for Christmas Dinner</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-bath" target="_blank" rel="noopener">Christmas Bath</a></li>
+    <li><a href="https://robbygrant.com/track/i-found-the-presents" target="_blank" rel="noopener">I Found the Presents</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-cry" target="_blank" rel="noopener">Christmas Cry</a></li>
+    <li><a href="https://robbygrant.com/track/christmas-spirits" target="_blank" rel="noopener">Christmas Spirits</a></li>
+    <li><a href="https://robbygrant.com/track/snowy-doorstep" target="_blank" rel="noopener">Snowy Doorstep</a></li>
+  </ol>
+
+  <footer>Happy holidays.</footer>
+
+</main>
 
   <script>
     window.dataLayer = window.dataLayer || [];

@@ -1,18 +1,19 @@
 # Merry Grantmas
 
-A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It's designed as a two-ink risograph record sleeve: the front cover and record up top, the full songbook on the back cover.
+A festive single-page site that collects the Grant family's holiday songs and playlists in one place. It's a plain page: the cover art up top, a short note, listen links, and the full song list.
 
 ## Features
-- **Record sleeve front cover:** Riso-style sleeve printed in two inks (fluorescent pink and green). The record sliding out links to the full archive on Bandcamp.
-- **Liner notes and listen stickers:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL.
-- **Songbook back cover:** All songs as a tracklist (Side A / Side B), newest first, each linking to its track.
+- **Cover art:** `assets/img/cover.png` at the top of the page.
+- **Note and listen links:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL.
+- **Song list:** All songs, newest first, each linking to its track.
 
 ## Project structure
 ```
-index.html         # Static page with styles, layout, and minimal JS for the player
+index.html         # Static page with inline styles and the analytics script
 assets/
 ├─ audio/          # Audio assets (ting-a-ling.mp3, not used on the page right now)
-└─ img/            # Images (og-riso.png social preview; grantmas.jpg is last year's photo, unused)
+└─ img/            # Images (cover.png; og-cover.png social preview; grantmas.jpg unused)
+delete/            # Retired files kept for review instead of being deleted
 ```
 
 ## Running locally

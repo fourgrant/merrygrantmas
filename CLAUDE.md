@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Project Overview
-Merry Grantmas is a festive single-page static website that showcases the Grant family's holiday songs and playlists. The site features the latest song "Ting-a-ling" with an embedded audio player, links to streaming platforms, and a songbook of past holiday originals.
+Merry Grantmas is a festive single-page static website that showcases the Grant family's holiday songs and playlists. The site shows the family's cover art, a short note, links to streaming platforms, and the full list of holiday originals.
 
 ## Tech Stack
 - **Pure HTML/CSS/JavaScript** - No frameworks or build tools
@@ -16,16 +16,17 @@ Merry Grantmas is a festive single-page static website that showcases the Grant 
 ├── CNAME              # Custom domain configuration
 ├── assets/
 │   ├── audio/         # Audio files (e.g., ting-a-ling.mp3)
-│   └── img/           # Images (e.g., grantmas.jpg, favicon.svg)
+│   └── img/           # Images (cover.png, og-cover.png; grantmas.jpg unused)
+├── delete/            # Retired files kept for review instead of being deleted
 ├── README.md          # Public-facing documentation
 └── CLAUDE.md          # This file - AI assistant context
 ```
 
 ## Key Features
-1. **Record Sleeve Design (2026)**: Two-ink riso look (pink #ff48b0, green #00a95c, overprint #00303f on newsprint). Fonts: Bricolage Grotesque, Alfa Slab One, Courier Prime
-2. **No single featured song**: The record links to the full Bandcamp archive
-3. **Songbook Back Cover**: All tracks as Side A / Side B, newest first
-4. **Playlist Stickers**: Bandcamp, Apple Music, Spotify, and TIDAL
+1. **Plain design (2026)**: White page, black text, one system serif (Georgia), no web fonts. The cover art (`assets/img/cover.png`, 1400x1400) sits at the top; its white background blends into the page. Keep it simple: no decorative CSS shapes, mock-ups or gimmicks
+2. **No single featured song**: Listen links go to the full Bandcamp album and the playlists
+3. **Song list**: All tracks as one numbered list, newest first (two columns on wide screens)
+4. **Listen links**: Bandcamp, Apple Music, Spotify, and TIDAL, as plain text links
 5. **Analytics**: Google Analytics tracking for outbound playlist/song clicks
 
 ## Development Guidelines
@@ -52,11 +53,11 @@ Since this is a static site, you can:
 
 ### Making Changes
 Common tasks:
-1. **Add a song**: Add a new `<li>` at the top of Side A and renumber; move the last Side A song to the top of Side B so the sides stay even. Update the "24" counts on the sleeve, record label, catalog number (GF-24), title, and social image
+1. **Add a song**: Add a new `<li>` at the top of the song list. Update the "24" in the page title and the Listen line
 2. **Feature a song again**: The old audio player markup is in git history (before the 2026 redesign)
 3. **Update playlists**: Modify the playlist buttons' `href` attributes
 4. **Change styling**: Edit CSS in the `<style>` section
-5. **Social image**: `assets/img/og-riso.png` (1200x630)
+5. **Social image**: `assets/img/og-cover.png` (1200x630, the cover art on white)
 
 ### Deployment
 - Hosted on GitHub Pages
@@ -71,6 +72,7 @@ Common tasks:
 - Always test audio playback before pushing
 
 ## Important Notes
+- Never delete files: move anything being retired into `delete/` at the repo root
 - Keep the site lightweight (no frameworks needed)
 - Maintain accessibility labels for audio controls
 - Test across browsers (especially audio playback)
