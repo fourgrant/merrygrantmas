@@ -5,7 +5,7 @@ A festive single-page site that collects the Grant family's holiday songs and pl
 ## Features
 - **Cover art:** `assets/img/cover.png` at the top of the page.
 - **Note and listen links:** The family note, plus links to Bandcamp, Apple Music, Spotify, and TIDAL.
-- **Song list:** All songs, newest first, each linking to its track.
+- **Song list:** All songs, each linking to its track.
 
 ## Project structure
 ```

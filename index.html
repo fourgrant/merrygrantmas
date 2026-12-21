@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M75HKBLCDD"></script>
@@ -9,6 +9,7 @@
   <meta name="description" content="Grant Family holiday songs and playlists: twenty-some years of original Christmas songs, all in one place." />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.red.min.css" integrity="sha384-+xkB9dytg9ClO2uaY33c0/EtdeHA6vytTf1q5GEjaoQHoXqCT0KKxXp9YUnJnEUs" crossorigin="anonymous" />
 
   <!-- Social sharing -->
   <meta property="og:type" content="website" />
@@ -24,29 +25,26 @@
   <meta name="twitter:image" content="https://merrygrantmas.com/assets/img/og-cover.png" />
 
   <style>
-  :root{color-scheme:light;}
-  body{
-    margin:0; background:#fff; color:#111;
-    font-family:Georgia, "Times New Roman", serif; font-size:18px; line-height:1.55;
-  }
-  main{max-width:720px; margin:0 auto; padding:16px max(20px, env(safe-area-inset-left, 0px)) 64px;}
-  img{display:block; width:100%; height:auto;}
-  h1{font-size:2.2rem; font-weight:normal; line-height:1.15; margin:8px 0 16px;}
-  h2{font-size:1.25rem; font-weight:normal; margin:40px 0 8px;}
-  p{margin:0 0 12px;}
-  a{color:inherit; text-underline-offset:2px;}
+  /* Pico CSS (classless, red accent) handles type, spacing and links. These are the only overrides. */
+  :root{--pico-font-family:Georgia, "Times New Roman", serif; --pico-background-color:#fff;}
+  body>main{max-width:720px; padding-top:8px;}
+  /* The cover file is square with white bands above and below the art; crop those bands
+     and cap the height so the title and note show above the fold. */
+  .cover{display:block; width:min(100%, calc(52vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 24px;}
+  h1{margin-bottom:12px;}
+  h2{margin-top:32px; margin-bottom:8px;}
   .listen a{white-space:nowrap;}
-  ol{margin:0; padding-left:1.8em; columns:2; column-gap:40px;}
-  ol li{break-inside:avoid; padding:2px 0;}
-  @media (max-width:600px){ ol{columns:1;} h1{font-size:1.8rem;} }
-  footer{margin-top:40px; font-size:.9rem; color:#555;}
+  ol{columns:2; column-gap:40px; padding-left:1.8em;}
+  ol li{break-inside:avoid; margin-bottom:4px;}
+  @media (max-width:600px){ ol{columns:1;} }
+  footer{margin-top:32px; font-size:.9rem; color:var(--pico-muted-color);}
   </style>
 </head>
 
 <body>
 <main>
 
-  <img src="assets/img/cover.png" width="1400" height="1400" fetchpriority="high"
+  <img class="cover" src="assets/img/cover.png" width="1400" height="1400" fetchpriority="high"
        alt="Collage art: two matching scenes of a black tree silhouette with cut-out birds rising from it, and two figures made of brightly patterned paper reaching up toward them." />
 
   <h1>Merry Grantmas</h1>
@@ -63,7 +61,7 @@
     and <a href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener">TIDAL</a>.
   </p>
 
-  <h2>The songs, newest first</h2>
+  <h2>The songs</h2>
   <ol>
     <li><a href="https://robbygrant.com/track/ting-a-ling" target="_blank" rel="noopener">Ting-a-ling</a></li>
     <li><a href="https://robbygrant.com/track/you-gotta-get-awake-this-christmas-break" target="_blank" rel="noopener">You Gotta Get Awake This Christmas Break</a></li>
