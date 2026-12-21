@@ -23,10 +23,10 @@ Merry Grantmas is a festive single-page static website that showcases the Grant 
 ```
 
 ## Key Features
-1. **Plain design (2026)**: White page, black text, one system serif (Georgia), no web fonts. Pico CSS 2.1.1 (classless, red accent, light theme forced) is loaded from jsDelivr with an integrity hash; keep page CSS to a few overrides. The cover art (`assets/img/cover.png`, 1400x1400) sits at the top; its white background blends into the page. Keep it simple: no decorative CSS shapes, mock-ups or gimmicks
+1. **Copy-shop flyer design (2026)**: The page is a photocopied flyer: a sheet of copy paper (faint SVG toner grain) on a gray tabletop, black toner type, red (#c8102e) and green (#0b7a3e) as accent inks. Impact-style red headline, green tagline, Courier body text, section labels knocked out of black boxes. Pico CSS 2.1.1 (classless, light theme forced) is loaded from jsDelivr with an integrity hash underneath; page CSS overrides it. The cover art (`assets/img/cover.png`) is cropped to the art with CSS and uses `mix-blend-mode:multiply` so its white prints as paper. Avoid AI-design tropes (gradients, glow, sparkles, animated effects)
 2. **No single featured song**: Listen links go to the full Bandcamp album and the playlists
-3. **Song list**: All tracks set like a show-flyer lineup (titles run together in large type, separated by small red stars), plus a "Pick one for me" button that opens a random song. Red title, red Listen banner at the top
-4. **Listen links**: Bandcamp, Apple Music, Spotify, and TIDAL, as plain text links
+3. **Song list**: All tracks set like a show-flyer lineup (titles run together in bold type, separated by alternating red and green stars), plus a "Pick one for me" button that opens a random song
+4. **Listen links**: Bandcamp, Apple Music, Spotify, and TIDAL, in the green banner at the top and as tear-off tabs at the bottom of the flyer
 5. **Analytics**: Google Analytics tracking for outbound playlist/song clicks
 
 ## Development Guidelines

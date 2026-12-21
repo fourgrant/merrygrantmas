@@ -25,28 +25,62 @@
   <meta name="twitter:image" content="https://merrygrantmas.com/assets/img/og-cover.png" />
 
   <style>
-  /* Pico CSS (classless, red accent) handles type, spacing and links. These are the only overrides. */
-  :root{--pico-font-family:Georgia, "Times New Roman", serif; --pico-background-color:#fff;}
-  body>main{max-width:720px; padding-top:8px;}
-  /* The cover file is square with white bands above and below the art; crop those bands
-     and cap the height so the title and note show above the fold. */
-  .cover{display:block; width:min(100%, calc(52vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 24px;}
-  h1{margin-bottom:12px; color:var(--pico-primary-background); font-size:clamp(2.3rem, 6vw, 3.2rem); line-height:1.05; letter-spacing:-.01em;}
-  h2{margin-top:32px; margin-bottom:8px;}
-  .listen a{white-space:nowrap;}
-  /* Song list set like the lineup on a show flyer: titles run together in big type, split by small red stars. */
-  .lineup{list-style:none; padding:0; margin:0 0 20px; font-size:clamp(1.3rem, 3.4vw, 1.75rem); line-height:1.45;}
+  /* A flyer run off on a copy-shop photocopier: black toner on copy paper, with red and green
+     as accent inks. Pico CSS (classless) underneath handles the basics; everything here overrides it. */
+  :root{
+    --ink:#161616; --red:#c8102e; --green:#0b7a3e; --paper:#f5f3ec;
+    --heavy:Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    --bold:"Helvetica Neue", Arial, Helvetica, sans-serif;
+    --pico-font-family:"Courier New", Courier, monospace;
+    --pico-color:var(--ink);
+    --pad:clamp(18px, 5vw, 48px);
+  }
+  html, body{background:#cfccc4;}
+  /* the sheet of paper */
+  body>main{
+    width:auto; max-width:760px; margin:14px auto 40px; padding:16px var(--pad) 0; color:var(--ink);
+    background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); border:1px solid #b9b5ab;
+    box-shadow:0 1px 2px rgba(0,0,0,.12), 0 8px 18px rgba(0,0,0,.10);
+  }
+  @media (max-width:600px){ body>main{margin:12px 8px 28px;} }
+  /* The cover file is square with white bands above and below the art: crop those bands, cap the
+     height so the copy shows above the fold, and multiply so the white prints as paper. */
+  .cover{display:block; width:min(100%, calc(38vh * 1400 / 1082)); height:auto; aspect-ratio:1400 / 1082; object-fit:cover; margin:0 auto 12px; mix-blend-mode:multiply;}
+  h1{font-family:var(--heavy); font-weight:900; text-transform:uppercase; color:var(--red); text-align:center;
+     font-size:clamp(2.4rem, 8vw, 3.9rem); line-height:.9; letter-spacing:.01em; margin:0 0 6px;}
+  .tagline{font-family:var(--bold); font-weight:800; text-transform:uppercase; color:var(--green); text-align:center;
+     letter-spacing:.12em; font-size:clamp(.8rem, 2.2vw, 1rem); margin:0 0 18px; text-wrap:balance;}
+  p{font-size:1.02rem; line-height:1.55;}
+  .sig{font-weight:bold;}
+  /* section labels: white type knocked out of a black box */
+  h2{display:inline-block; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.1em;
+     font-size:1rem; background:var(--ink); color:var(--paper); padding:3px 10px; margin:28px 0 12px;}
+  /* song lineup, like the bill on a show flyer; stars alternate red and green */
+  .lineup{list-style:none; padding:0; margin:0 0 20px; font-family:var(--bold); font-weight:700;
+     font-size:clamp(1.25rem, 3.4vw, 1.7rem); line-height:1.4;}
   .lineup li{display:inline; list-style:none; padding:0; margin:0;}
-  .lineup li:not(:last-child)::after{content:"\2605" / ""; color:var(--pico-primary-background); font-size:.55em; vertical-align:.3em; margin:0 .45em;}
-  .lineup a{color:#1f2328; text-decoration:none;}
-  .lineup a:hover, .lineup a:focus-visible{color:var(--pico-primary-background); text-decoration:underline; text-underline-offset:3px;}
-  #pick{width:auto; padding:8px 18px; font-size:1rem;}
-  /* Listen banner: a slim red bar across the top so the links aren't missed. */
-  .banner{background:var(--pico-primary-background); color:#fff; text-align:center; padding:10px 16px; font-size:1rem; line-height:1.4;}
+  .lineup li:not(:last-child)::after{content:"\2605" / ""; color:var(--red); font-size:.6em; vertical-align:.25em; margin:0 .4em;}
+  .lineup li:nth-child(even):not(:last-child)::after{color:var(--green);}
+  .lineup a{color:var(--ink); text-decoration:none;}
+  .lineup a:hover, .lineup a:focus-visible{color:var(--red); text-decoration:underline; text-underline-offset:3px;}
+  #pick{width:auto; padding:8px 18px; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em; font-size:.95rem;
+     background:var(--green); color:#fff; border:2px solid var(--ink); border-radius:0;}
+  #pick:hover{background:var(--ink);}
+  footer{margin:28px 0 0; text-align:center; font-size:.95rem;}
+  /* tear-off tabs along the bottom edge */
+  .takeone{margin:28px 0 0; text-align:center; font-size:.85rem; text-transform:uppercase; letter-spacing:.12em;}
+  .tabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:8px calc(-1 * var(--pad)) 0; border-top:2px dashed var(--ink);}
+  .tab{display:flex; justify-content:center; padding:14px 0; min-height:150px; text-decoration:none; color:var(--ink);}
+  .tab + .tab{border-left:1px dashed var(--ink);}
+  .tab span{writing-mode:vertical-rl; font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em; font-size:.95rem; white-space:nowrap;}
+  .tab small{font-family:var(--pico-font-family); font-weight:400; text-transform:none; letter-spacing:0; font-size:.8rem;}
+  .tab:nth-child(odd) span{color:var(--red);} .tab:nth-child(even) span{color:var(--green);}
+  .tab:hover{background:rgba(0,0,0,.05);}
+  /* top banner */
+  .banner{background:var(--green); color:#fff; text-align:center; padding:10px 16px; font-size:1rem; line-height:1.4;}
   .banner a{color:#fff; text-decoration:underline; text-underline-offset:2px; white-space:nowrap;}
   .banner a:hover{color:#fff; text-decoration-thickness:2px;}
-  .banner strong{font-weight:bold;}
-  footer{margin-top:32px; font-size:.9rem; color:var(--pico-muted-color);}
+  .banner strong{font-family:var(--bold); font-weight:800; text-transform:uppercase; letter-spacing:.08em;}
   </style>
 </head>
 
@@ -64,18 +98,11 @@
        alt="Collage art: two matching scenes of a black tree silhouette with cut-out birds rising from it, and two figures made of brightly patterned paper reaching up toward them." />
 
   <h1>Merry Grantmas</h1>
+  <p class="tagline">24 original Christmas songs from the Grant family</p>
 
   <p>For more than twenty years, we’ve been sharing original Christmas songs with family and friends, little snapshots of where we are each year.</p>
   <p>These songs are for the people we love, inspired by candy sleds, Christmas dragons, and the occasional mellow double-guitar solo from Kris Kringle himself.</p>
-  <p>Love, Rae, Robby, Five, Sadie, Emma and Leo</p>
-
-  <h2>Listen</h2>
-  <p class="listen">
-    All 24 songs on <a href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener">Bandcamp</a>,
-    or as a playlist on <a href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener">Apple Music</a>,
-    <a href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener">Spotify</a>
-    and <a href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener">TIDAL</a>.
-  </p>
+  <p class="sig">Love, Rae, Robby, Five, Sadie, Emma and Leo</p>
 
   <h2>The songs</h2>
   <ul class="lineup">
@@ -107,6 +134,14 @@
   <button type="button" id="pick">Pick one for me</button>
 
   <footer>Happy holidays.</footer>
+
+  <p class="takeone">Take one</p>
+  <nav class="tabs" aria-label="Listen to all 24 songs">
+    <a class="tab" href="https://robbygrant.bandcamp.com/album/merry-grantmas-holiday-songs" target="_blank" rel="noopener"><span>Bandcamp <small>all 24 songs</small></span></a>
+    <a class="tab" href="https://music.apple.com/us/playlist/merry-grantmas-holiday-songs/pl.u-XkD0vN0C6L3RP" target="_blank" rel="noopener"><span>Apple Music <small>playlist</small></span></a>
+    <a class="tab" href="https://open.spotify.com/playlist/1MwrHY5CDkhKUPSVZPuTxV" target="_blank" rel="noopener"><span>Spotify <small>playlist</small></span></a>
+    <a class="tab" href="https://tidal.com/playlist/aec3ce06-bad0-49b5-94e1-0b89e604f175" target="_blank" rel="noopener"><span>TIDAL <small>playlist</small></span></a>
+  </nav>
 
 </main>
 
